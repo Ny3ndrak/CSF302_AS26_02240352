@@ -463,32 +463,6 @@ Sorted              | Θ(n²) ❌   | Θ(n²) ❌   | O(n log n) | O(n log n)
 Reverse Sorted      | Θ(n²) ❌   | Θ(n²) ❌   | O(n log n) | O(n log n)
 Duplicates (0-9)    | O(n log n) | O(n log n) | O(n log n) | O(n) ✓
 
-CRITICAL INSIGHTS:
-──────────────────
-
-✓ WORST CASE ANALYSIS (Θ(n²)):
-  • Lomuto & Hoare: Degrade on SORTED and REVERSE SORTED inputs
-  • Why: Deterministic pivot selection (last/first element) creates unbalanced partitions
-  • Example with n=10 on sorted input [1,2,3,4,5,6,7,8,9,10]:
-    - Pivot = 10 (last element)
-    - Left partition: 9 elements, Right partition: 0 elements
-    - Same problem recursively → Θ(n²) behavior
-  
-  • Randomized: Avoids this through randomness (probability of worst case ≈ 0)
-  • Three-Way: Avoids this with equal-element handling
-
-✓ DUPLICATE HANDLING:
-  • Three-Way excels with many duplicates
-  • Why: Elements equal to pivot form a barrier; not recursed on
-  • On 10 unique values: effectively reduces problem size dramatically
-  • Lomuto/Hoare: Treat duplicates like any other element (must re-sort them)
-
-✓ PRACTICAL RECOMMENDATION:
-  1. Use Randomized for general-purpose sorting (best balance)
-  2. Use Three-Way for data with many duplicates (optimal performance)
-  3. Avoid Lomuto/Hoare without random pivot on untrusted data
-  4. Tail recursion optimization prevents stack overflow on sorted inputs
-
 EXPECTED COMPARISON COUNTS (Theory):
 ───────────────────────────────────────
 For n=1000 random input:
