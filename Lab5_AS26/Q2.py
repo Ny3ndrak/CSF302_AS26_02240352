@@ -290,6 +290,7 @@ def print_analysis():
     print("=" * 80)
     
     analysis = """
+    
 COUNTING SORT: O(n + k) Time, O(n + k) Space
 
 When COUNTING SORT WINS:
